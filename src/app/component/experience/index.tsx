@@ -1,114 +1,71 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Chip } from "@heroui/react";
 
 interface IExperienceProps {
   className?: string;
 }
-type ExperienceItem = {
-  company: string;
-  time: string;
-  icon: string;
-  position: string;
-  department: string;
-  tags: string[];
-  descriptionList: string[];
-};
+
+// 按时间倒序排列；icon 为 iconfont 的图标名，或 public 下的图片路径
+const EXPERIENCES = [
+  { key: "xiaomi", icon: "/xiaomi.svg" },
+  { key: "bytedance", icon: "byte" },
+  { key: "shopee", icon: "shopee" },
+] as const;
+
+const CompanyIcon = ({ icon }: { icon: string }) =>
+  icon.startsWith("/") ? (
+    <Image src={icon} alt="" width={20} height={20} />
+  ) : (
+    <svg className="icon text-xl" aria-hidden="true">
+      <use href={`#icon-${icon}`} />
+    </svg>
+  );
 
 const Experience = (props: IExperienceProps) => {
   const { className } = props;
 
   const t = useTranslations("experience");
 
-  const experienceItem = ({
-    company,
-    time,
-    icon,
-    position,
-    department,
-    tags,
-    descriptionList,
-  }: ExperienceItem) => {
-    return (
-      <div key={time}>
-        <div className={"flex items-center pl-1"}>
-          <svg className="icon text-xl" aria-hidden="true">
-            <use href={`#icon-${icon}`} />
-          </svg>
-          <div className="flex-1 flex items-center justify-between">
-            <p className="font-bold ml-4 text-base">{position}</p>
-            <p className="text-sm">
-              {company} · {department}
-            </p>
-            <p className={"text-sm text-gray-500"}>{time}</p>
-          </div>
-        </div>
-        <div className="my-3 flex gap-4">
-          {tags.map((name) => {
-            return (
-              <Chip key={name} size="sm">
-                {name}
-              </Chip>
-            );
-          })}
-        </div>
-        <ul className={"list-disc text-sm ps-4"}>
-          {descriptionList.map((description) => (
-            <li className={"mt-1"} key={description}>
-              {description}
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  };
   return (
     <div className={className}>
       <div className={"flex items-center text-lg font-bold mb-2"}>
         {t("title")}
       </div>
-      <div className="[&>:not(:first-child)]:mt-4">
-        {experienceItem({
-          department: t(`second.department`),
-          descriptionList: [
-            t(`second.contents.first`),
-            t(`second.contents.second`),
-            t(`second.contents.third`),
-            t(`second.contents.fourth`),
-            t(`second.contents.fifth`),
-            t(`second.contents.sixth`),
-            t(`second.contents.seventh`),
-            t(`second.contents.eighth`),
-          ],
-          icon: t(`second.icon`),
-          position: t(`second.position`),
-          tags: [
-            t(`second.tags.first`),
-            t(`second.tags.second`),
-            t(`second.tags.third`),
-            t(`second.tags.fourth`),
-            t(`second.tags.fifth`),
-            t(`second.tags.sixth`),
-          ],
-          time: t(`second.time`),
-          company: t(`second.company`),
-        })}
-        {experienceItem({
-          department: t(`first.department`),
-          descriptionList: [
-            t(`first.contents.first`),
-            t(`first.contents.second`),
-            t(`first.contents.third`),
-          ],
-          icon: t(`first.icon`),
-          position: t(`first.position`),
-          tags: [
-            t(`first.tags.first`),
-            t(`first.tags.second`),
-            t(`first.tags.third`),
-            t(`first.tags.fourth`),
-          ],
-          time: t(`first.time`),
-          company: t(`first.company`),
+      <div className="[&>:not(:first-child)]:mt-3">
+        {EXPERIENCES.map(({ key, icon }) => {
+          const tags = t.raw(`${key}.tags`) as string[];
+          const contents = t.raw(`${key}.contents`) as string[];
+          return (
+            <div key={key}>
+              <div className={"flex items-center pl-1"}>
+                <CompanyIcon icon={icon} />
+                <div className="flex-1 flex items-center justify-between">
+                  <p className="font-bold ml-4 text-base">
+                    {t(`${key}.position`)}
+                  </p>
+                  <p className="text-sm">
+                    {t(`${key}.company`)} · {t(`${key}.department`)}
+                  </p>
+                  <p className={"text-sm text-gray-500"}>{t(`${key}.time`)}</p>
+                </div>
+              </div>
+              <div className="my-2 flex gap-4">
+                {tags.map((name) => (
+                  <Chip key={name} size="sm">
+                    {name}
+                  </Chip>
+                ))}
+              </div>
+              <ul className={"list-disc text-sm ps-4"}>
+                {contents.map((description) => (
+                  <li className={"mt-1"} key={description}>
+                    {description}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
         })}
       </div>
     </div>

@@ -13,6 +13,12 @@
 /*  }*/
 /*}*/
 
+/* 打印为一页 A4：页面宽度和 main 的 794px 一致 */
+@page {
+  size: A4;
+  margin: 0;
+}
+
 .icon {
   width: 1em; height: 1em;
   vertical-align: -0.15em;

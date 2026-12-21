@@ -17,7 +17,7 @@ export default function Home() {
     <main className="relative m-auto left-0 right-0 w-[794px] text-[color:#454d64]">
       <Dropdown>
         <Button
-          className="absolute top-2 right-2"
+          className="absolute top-2 right-2 print:hidden"
           aria-label="Language"
           isIconOnly
           variant="ghost"

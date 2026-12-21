@@ -7,13 +7,14 @@
   },
   "profile": {
     "title": "About Me",
-    "item1": "Focused on user experience and maintainability, proficient in mainstream frameworks such as React and Vue, and adept at performance optimization and engineering best practices",
-    "item2": "A dedicated developer with a passion for programming and product implementation. Particularly interested in cross-platform solutions, computer networks, and emerging technologies like Rust. Driven by the challenge of turning concepts into practical applications",
-    "item3": "Demonstrated strong hands-on abilities through various DIY projects, including hardware assembly and repairs. Particularly passionate about smart home solutions, NAS deployment, and technology exploration",
-    "item4": "Maintains an active lifestyle through skiing, photography, and badminton. Combines recreational pursuits with social responsibility through regular community service and volunteer activities"
+    "items": [
+      "Cross-platform React / React Native developer for iOS, Android, HarmonyOS and smartwatches",
+      "Uses architecture rules and automated checks to keep AI-assisted code predictable and maintainable",
+      "Hands-on tinkerer who enjoys smart home, NAS and networking projects; interested in computer networks and Rust"
+    ]
   },
   "education": {
-    "title": "Education Background",
+    "title": "Education",
     "bupt": {
       "name": "Beijing University of Posts and Telecommunications",
       "degree": "Master",
@@ -21,7 +22,7 @@
       "time": "2019 - 2022"
     },
     "hebut": {
-      "name": "Hubei University of Technology",
+      "name": "Hebei University of Technology",
       "degree": "Bachelor",
       "major": "Electrical Engineering and Automation",
       "time": "2015 - 2019"
@@ -29,52 +30,64 @@
   },
   "experience": {
     "title": "Work Experience",
-    "second": {
+    "xiaomi": {
+      "company": "Xiaomi",
+      "position": "Frontend Engineer",
+      "department": "Xiaomi Car App",
+      "time": "04/2025 - Present",
+      "tags": [
+        "React Native",
+        "TypeScript",
+        "HarmonyOS",
+        "SSE",
+        "Skia",
+        "AI-assisted Dev"
+      ],
+      "contents": [
+        "Built the frontend of the in-app AI assistant from scratch: SSE streaming chat, generative UI rendering, multi-select, long-press menus and Markdown tables, shipped on iOS, Android and HarmonyOS",
+        "Developed the vehicle control module (trips, charging, automated tasks) and sales sharing posters; one codebase runs on both RN 0.72 and 0.77, with charts rebuilt on Skia / SVG",
+        "Set up architecture rules, boundary checks and ~1,000 unit tests to keep AI-assisted code reliable",
+        "Adapted all pages for foldable phones and added Sentry error reporting and analytics to key flows",
+        "Led the modular refactor of the smartwatch quick app (session, MQTT, APDU) and cut cold-start latency"
+      ]
+    },
+    "bytedance": {
       "company": "ByteDance",
       "position": "Frontend Engineer",
       "department": "Customer Service Platform",
-      "icon": "byte",
-      "tags": {
-        "first": "React",
-        "second": "Node.js",
-        "third": "dnd-kit",
-        "fourth": "Micro Frontends",
-        "fifth": "First Screen Optimization",
-        "sixth": "Bundle Size Optimization"
-      },
-      "time": "10/2022 - Present",
-      "contents": {
-        "first": "Developed HR management, account administration, and link management platforms, implementing core features including personnel transfer, platform account management, and centralized link maintenance, improving operational efficiency and streamlining business processes",
-        "second": "Reduced initial page load time from 8s to 2s through interceptor optimization, request caching, API enhancement and middleware refactoring, significantly improving user experience",
-        "third": "Maintained BFF services on FaaS platform, diagnosed and resolved Node.js memory leaks through in-depth troubleshooting, optimizing system performance and ensuring service stability",
-        "fourth": "Designed and developed configuration-based form system enabling dynamic form rendering and data submission, significantly improving development efficiency and business iteration speed",
-        "fifth": "Participated in the development and testing of low-code platform, successfully delivered multiple business pages using the platform, and contributed custom material components to enhance team development efficiency",
-        "sixth": "Participated in the development of a VSCode plugin-based toolset, covering project creation, project management, coding assistance, and general tools, to enhance development efficiency and code quality",
-        "seventh": "Participate in the development of browser plugins to enhance the local development experience and improve team collaboration efficiency",
-        "eighth": "Responsible for managing the quality control of front-end code, significantly enhancing the maintainability and stability of the project through the enforcement of standardized rules, online analysis checkpoints, and the initiation of targeted governance initiatives"
-      }
+      "time": "10/2022 - 03/2025",
+      "tags": [
+        "React",
+        "Node.js",
+        "Micro Frontends",
+        "Performance"
+      ],
+      "contents": [
+        "Built HR, account and link management platforms and a config-driven dynamic form system",
+        "Cut first-screen load time from 8s to 2s via request caching, interceptor and middleware rework",
+        "Maintained BFF services on a FaaS platform and fixed Node.js memory leaks to keep services stable",
+        "Built developer tools (low-code platform, VSCode and browser extensions) and led code quality governance"
+      ]
     },
-    "first": {
+    "shopee": {
       "company": "Shopee",
-      "time": "06/2022 - 09/2022",
-      "icon": "shopee",
-      "position": "Web & Mobile Frontend Engineer",
+      "position": "Frontend Engineer",
       "department": "App & RN",
-      "tags": {
-        "first": "React",
-        "second": "React Native",
-        "third": "Playwright",
-        "fourth": "Istanbul"
-      },
-      "contents": {
-        "first": "Led performance optimization initiatives for Shopee App, focusing on exploring and implementing server-side rendering technology for React Native, significantly improving app loading performance and user experience",
-        "second": "Validated the feasibility of executing React Native code in Node.js environment and verified the accuracy of rendering sequence output, establishing crucial technical foundation for future project implementation",
-        "third": "Implemented code coverage testing using Istanbul and UI automation framework, enhanced project test coverage and optimized application performance to improve product quality and stability"
-      }
+      "time": "06/2022 - 09/2022",
+      "tags": [
+        "React Native",
+        "Playwright",
+        "Istanbul"
+      ],
+      "contents": [
+        "Explored React Native server-side rendering, validating RN execution and render output in Node.js",
+        "Implemented code coverage reporting with Istanbul and UI automation to widen test coverage"
+      ]
     }
   },
   "skill": {
     "title": "Skills & Honors",
-    "honors": "Second Prize in National Collegiate Service Outsourcing Competition, CET-4/6 Certification, Outstanding Volunteer Award"
+    "skills": "React, React Native, TypeScript, Node.js, Next.js, Vue, Webpack, Vite, HarmonyOS",
+    "honors": "Second Prize in National Collegiate Service Outsourcing Competition, CET-4/6, Outstanding Volunteer Award"
   }
 }
