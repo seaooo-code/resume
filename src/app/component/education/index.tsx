@@ -15,7 +15,7 @@ const Education = (props: IEducationProps) => {
       <div className="flex items-center pt-2">
         <div className={"flex-1 flex"}>
           <div className="flex items-center">
-            <Image src="bupt.svg" alt="hebut" width={48} height={48} />
+            <Image src="/bupt.svg" alt="hebut" width={48} height={48} />
           </div>
           <div className={"flex-1 ml-4"}>
             <p className={"font-bold"}>{t("bupt.name")}</p>
@@ -27,7 +27,7 @@ const Education = (props: IEducationProps) => {
         </div>
         <div className={"flex-1 flex"}>
           <div className="flex items-center">
-            <Image src="hebut.svg" alt="hebut" width={48} height={48} />
+            <Image src="/hebut.svg" alt="hebut" width={48} height={48} />
           </div>
           <div className={"flex-1 ml-4"}>
             <p className={"font-bold"}>{t("hebut.name")}</p>
