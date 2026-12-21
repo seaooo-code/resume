@@ -40,8 +40,9 @@ const Experience = (props: IExperienceProps) => {
             <div key={key}>
               <div className={"flex items-center pl-1"}>
                 <CompanyIcon icon={icon} />
-                <div className="flex-1 flex items-center justify-between">
-                  <p className="font-bold ml-4 text-base">
+                {/* 窄屏时职位独占一行，公司和时间排在第二行 */}
+                <div className="flex-1 ml-4 flex flex-wrap items-center justify-between gap-x-4 wide:flex-nowrap">
+                  <p className="font-bold text-base w-full wide:w-auto">
                     {t(`${key}.position`)}
                   </p>
                   <p className="text-sm">
@@ -50,7 +51,7 @@ const Experience = (props: IExperienceProps) => {
                   <p className={"text-sm text-gray-500"}>{t(`${key}.time`)}</p>
                 </div>
               </div>
-              <div className="my-2 flex gap-4">
+              <div className="my-2 flex flex-wrap gap-2 wide:gap-4">
                 {tags.map((name) => (
                   <Chip key={name} size="sm">
                     {name}

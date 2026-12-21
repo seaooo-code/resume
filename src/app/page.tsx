@@ -14,7 +14,7 @@ export default function Home() {
   const locale = useLocale();
   console.log(locale);
   return (
-    <main className="relative m-auto left-0 right-0 w-[794px] text-[color:#454d64]">
+    <main className="relative mx-auto w-full max-w-[794px] px-2 wide:px-0 text-[color:#454d64]">
       <Dropdown>
         <Button
           className="absolute top-2 right-2 print:hidden"
