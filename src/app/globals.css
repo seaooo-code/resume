@@ -1,6 +1,16 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+/* 电脑宽屏或打印时使用 A4 布局；打印的排版宽度可能小于 md 断点，所以单独加上 print */
+@custom-variant wide {
+  @media (width >= 48rem) {
+    @slot;
+  }
+  @media print {
+    @slot;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
