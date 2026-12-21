@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Chip } from "@nextui-org/chip";
+import { Chip } from "@heroui/react";
 
 interface IExperienceProps {
   className?: string;
