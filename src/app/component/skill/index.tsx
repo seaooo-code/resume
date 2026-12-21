@@ -16,9 +16,7 @@ const Skill = (props: ISkillProps) => {
           <use href="#icon-skill" />
         </svg>
         <div className={"ml-3 text-sm"}>
-          <div>
-            React、Vue、Node.js、Webpack、Vite、Next.js、Nest.js、Solid.js
-          </div>
+          <div>{t("skills")}</div>
         </div>
       </div>
       <div className="flex items-center mt-1">
